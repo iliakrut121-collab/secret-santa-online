@@ -12,9 +12,10 @@ class ApiException(message: String) : Exception(message)
 
 class Api(private val baseUrl: String) {
 
-    suspend fun get(path: String): JSONObject = request("GET", path, null)
     suspend fun post(path: String, body: JSONObject): JSONObject = request("POST", path, body)
-    suspend fun delete(path: String, body: JSONObject): JSONObject = request("DELETE", path, body)
+
+    suspend fun login(value: String): JSONObject =
+        post("/api/login", JSONObject().put("value", value))
 
     private suspend fun request(method: String, path: String, body: JSONObject?): JSONObject =
         withContext(Dispatchers.IO) {

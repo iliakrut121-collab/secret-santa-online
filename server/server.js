@@ -144,6 +144,20 @@ app.get('/api/users/:id', (req, res) => {
   res.json({ ok: true, user: publicUser(user, req.params.id, null) });
 });
 
+app.post('/api/login', (req, res) => {
+  const value = text((req.body || {}).value, 160).toLowerCase();
+  if (!value) return fail(res, 400, 'Введите контакт или ID');
+
+  const user = Object.values(state.users).find((item) =>
+    item.id.toLowerCase() === value ||
+    item.contact.toLowerCase() === value ||
+    item.name.toLowerCase() === value
+  );
+  if (!user) return fail(res, 404, 'Участник не найден. Зарегистрируйтесь.');
+
+  res.json({ ok: true, user: publicUser(user, user.id, null) });
+});
+
 app.post('/api/offers', (req, res) => {
   const body = req.body || {};
   const authorId = text(body.authorId, 120);
