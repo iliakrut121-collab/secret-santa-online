@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.SecretSanta" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.SecretSanta" parent="android:Theme.Material.NoActionBar">
         <item name="android:statusBarColor">#4A0712</item>
         <item name="android:navigationBarColor">#4A0712</item>
         <item name="android:windowLightStatusBar">false</item>

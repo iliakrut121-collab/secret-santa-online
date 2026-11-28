@@ -46,6 +46,8 @@ npm start
 3. После деплоя откройте `https://secret-santa-online.onrender.com/api/health`.
 4. Вставьте этот адрес в настройки приложения.
 
+Автоматический деплой: в репозитории есть `.github/workflows/deploy-render.yml`. Добавьте в Settings → Secrets → Actions секрет `RENDER_DEPLOY_HOOK_URL` (Deploy Hook из Render), и каждый push в `main` будет обновлять сервер.
+
 Бесплатный план Render засыпает при простое — первый запрос после паузы может занять 30–50 секунд. Данные хранятся в `server/data.json` (для постоянного хранения подключите управляемый Postgres).
 
 ### 4. Веб-демо
