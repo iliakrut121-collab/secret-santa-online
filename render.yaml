@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: secret-santa-online
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install --prefix server
+    startCommand: node server/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"

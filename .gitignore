@@ -1,0 +1,19 @@
+# Android
+*.iml
+.gradle/
+local.properties
+.idea/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Node
+node_modules/
+server/data.json
+server/data.json.tmp
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

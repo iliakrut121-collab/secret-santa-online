@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Тайный Санта — онлайн</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <main class="wrap">
+    <header class="hero">
+      <div class="emoji">🎄</div>
+      <h1>Тайный Санта</h1>
+      <p>Онлайн-демо · совпадает с Android-приложением</p>
+    </header>
+
+    <section class="card" id="profileCard">
+      <h2>1. Регистрация</h2>
+      <div class="grid">
+        <label>Имя <input id="name" maxlength="60" placeholder="Например, Катя" /></label>
+        <label>Контакт <input id="contact" maxlength="160" placeholder="@katya или Telegram" /></label>
+        <label>Цветовая гамма <input id="colors" maxlength="200" placeholder="красный, золотой" /></label>
+        <label>Хобби <input id="hobby" maxlength="300" placeholder="вяжу, рисую" /></label>
+        <label>Деятельность <input id="activity" maxlength="300" placeholder="студент" /></label>
+        <label>Характер <input id="character" maxlength="300" placeholder="добрая, весёлая" /></label>
+      </div>
+      <label>О себе <textarea id="about" maxlength="800" rows="2" placeholder="люблю зимние вечера и горячий шоколад"></textarea></label>
+      <button id="saveProfile">Сохранить профиль</button>
+      <p class="hint" id="myId"></p>
+    </section>
+
+    <section class="card" id="offerCard">
+      <h2>2. Предложение</h2>
+      <div class="grid three">
+        <label>Подарков <input id="gifts" type="number" min="1" max="20" value="3" /></label>
+        <label>Цена за подарок, ₽ <input id="price" type="number" min="0" value="1000" /></label>
+        <label>Комментарий <input id="note" maxlength="500" placeholder="готов(а) сделать..." /></label>
+      </div>
+      <button id="createOffer">Опубликовать</button>
+    </section>
+
+    <section class="card">
+      <h2>3. Лента предложений</h2>
+      <div id="offers" class="offers"></div>
+    </section>
+
+    <section class="card hidden" id="magicCard">
+      <h2>✨ Магия случилась!</h2>
+      <div id="magic"></div>
+    </section>
+
+    <p class="status" id="status">Подключение...</p>
+  </main>
+
+  <div class="overlay hidden" id="magicOverlay">
+    <div class="overlay-inner">
+      <div class="spark">✨ ❄️ 🎁 ✨</div>
+      <h2>Магия случилась!</h2>
+      <p>Откликов стало столько, сколько подарков. Обменяйтесь контактами!</p>
+      <button onclick="document.getElementById('magicOverlay').classList.add('hidden')">Отлично!</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
