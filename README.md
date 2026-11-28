@@ -31,8 +31,9 @@ npm start
 
 1. Откройте папку `android` как проект (File → Open).
 2. Установите Android SDK 35 (SDK Manager → SDK Platforms → Android 15/API 35).
-3. Дождитесь Gradle Sync, запустите на эмуляторе или телефоне.
-4. В приложении откройте «Настройки» и укажите адрес сервера:
+3. Если Android Studio использует JBR 25 и Gradle ругается на версию Java, откройте File → Settings → Build, Execution, Deployment → Build Tools → Gradle и выберите **Gradle JDK 21** (Android Studio умеет скачивать его).
+4. Дождитесь Gradle Sync, запустите на эмуляторе или телефоне.
+5. В приложении откройте «Настройки» и укажите адрес сервера:
    - эмулятор: `http://10.0.2.2:3000`
    - телефон в той же Wi-Fi сети: `http://IP_КОМПЬЮТЕРА:3000`
    - после деплоя: `https://secret-santa-online.onrender.com`
